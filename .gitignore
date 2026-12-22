@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+standalone/config.php
+standalone/data/*
+!standalone/data/.htaccess
+!standalone/data/index.html

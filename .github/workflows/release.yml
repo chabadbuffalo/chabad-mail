@@ -1,0 +1,52 @@
+name: Release
+
+# Push a tag like v2.0.1 and this builds the zips (WordPress plugin, standalone, full package)
+# and attaches them to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(grep -m1 -oP '^\s*\*\s*Version:\s*\K[0-9.]+' cb-mail/cb-mail.php)
+          echo "tag=$TAG plugin=$VER"
+          [ "$TAG" = "$VER" ] || { echo "Tag $TAG does not match plugin Version $VER"; exit 1; }
+
+      - name: Build zips
+        run: |
+          # Plugin zip: upload in WordPress → Plugins → Add New → Upload Plugin
+          zip -qr chabad-mail-plugin.zip cb-mail
+          # Without WordPress: unzip into the document root of its own address, open it, the installer does the rest
+          mkdir -p build/chabad-mail
+          cp -r standalone/. build/chabad-mail/
+          cp -r cb-mail build/chabad-mail/cb-mail
+          cp README.md SETUP.md build/chabad-mail/
+          (cd build && zip -qr ../chabad-mail-standalone.zip chabad-mail)
+          # Full package: plugin + standalone + setup guide + extras
+          zip -qr chabad-mail-full-package.zip cb-mail standalone extras README.md SETUP.md
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          **On WordPress:** download `chabad-mail-plugin.zip`, then in WordPress go to **Plugins → Add New → Upload Plugin**, choose the zip, and activate. Then open **Settings → Chabad Mail** and follow the checklist. CiviCRM is optional.
+
+          **Without WordPress:** download `chabad-mail-standalone.zip`, unzip it into the document root of its own address (like `mail.yoursite.org`), make an empty MySQL database, and open the address. The installer does the rest. See SETUP.md → *Without WordPress*.
+
+          `chabad-mail-full-package.zip` has both, the setup guide (SETUP.md) and the optional extras.
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create "$GITHUB_REF_NAME" \
+            chabad-mail-plugin.zip chabad-mail-standalone.zip chabad-mail-full-package.zip \
+            --title "Chabad Mail $GITHUB_REF_NAME" --notes-file notes.md

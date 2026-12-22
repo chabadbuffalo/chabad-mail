@@ -1,0 +1,8 @@
+# Chabad Mail (standalone) on nginx: put these inside the server { } block for its address.
+root /path/to/chabad-mail;
+index index.php;
+location ~ ^/(config\.php|data/|cb-mail-files/|sa/.+\.php$|cb-mail/.+\.php$|\.git|.+\.md$) { deny all; return 404; }
+location / { try_files $uri /index.php$is_args$args; }
+location = /cron.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/cron.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
+location = /index.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/index.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
+location ~ \.php$ { return 404; }

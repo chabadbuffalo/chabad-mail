@@ -1,0 +1,20 @@
+# Chabad Mail (standalone) for Apache / LiteSpeed. Every address goes to index.php, except real files.
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+# private: settings, data, the code that only runs inside index.php
+RewriteRule ^(config\.php|data/|cb-mail-files/|sa/.+\.php$|cb-mail/.+\.php$) - [F,L]
+RewriteRule ^(\.git|\.github|README|SETUP|.+\.md$) - [F,L]
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+ErrorDocument 404 /index.php
+</IfModule>
+<FilesMatch "^(config\.php|.*\.(log|sql|md))$">
+Require all denied
+</FilesMatch>
