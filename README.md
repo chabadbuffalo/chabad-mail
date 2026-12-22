@@ -1,44 +1,94 @@
 # Chabad Mail
 
-A Gmail-style email client for a Chabad house: tracked, personal email to your community, with its own contact book. Runs on **your own server**, two ways:
+An email program made for running a Chabad house. Write to your community one person at a time, see who read it, and keep everyone's details in one place. It runs on your own website.
 
-- **On your WordPress site** at **yoursite.org/mail** (a plugin). Uses CiviCRM if the site has it, otherwise its own Contacts.
-- **On its own, without WordPress** at an address like **mail.yoursite.org**. Needs only PHP and one MySQL database.
+**[Download](https://github.com/chabadbuffalo/chabad-mail/releases/latest)** · **[See more pictures](https://www.chabadbuffalo.com/apps/mail/)** · **[Setup guide](SETUP.md)**
 
-What it does:
+![Inbox](docs/inbox.jpg)
 
-- **Contacts:** name, title, organization, phone, address, birthday, Hebrew name, notes and groups, plus every email, open and click. Import from a spreadsheet (CSV), or from what your site already has (WordPress users, GiveWP donors, WooCommerce customers, CiviCRM). People you email are added for you. **CiviCRM is optional**; if your site has it, Chabad Mail can use it instead.
-- **See who read it:** opens and link clicks for every person, with security scanners filtered out, plus where each one came from (city, internet provider, device), looked up on your own server.
-- **Click any name** for the whole person: engagement score, every email and conversation, birthday, notes (and gifts and events from GiveWP or CiviCRM when you have them).
-- **Personal emails at scale:** “Send separately” gives up to 300 people their own email with “Hi Sarah,”, each tracked on its own. Email a whole group by typing its name.
-- **Gmail inboxes (optional):** all your Gmail / Google Workspace addresses (rabbi@, info@ …) in one inbox, each email labeled with the address it came to. Not on Gmail? It still sends and tracks.
-- **Outgoing mail your way:** Gmail, your website’s own email (or WordPress mail plugin), SMTP2GO, Amazon SES, or any mail server. Chosen in Settings, with a test button.
-- **People:** your most engaged readers, a “Cooling off” list, and a one-click nudge to regular readers who missed your last email.
-- **Send later, never on Shabbat;** snooze, follow-up reminders, templates, signatures per address, undo send.
-- **Phone app** you can install, with private notifications for opens and clicks, switched on and off per phone.
-- **Activity** shows everything that happens: opens, clicks, deliveries, and every action you take, including any send that failed and why.
-- **Send from ChatGPT** (optional): ask ChatGPT to write and send a tracked email; it asks you before every send.
-- Your mail and contacts never go anywhere else.
+## Who it's for
+
+Chabad houses. You don't need to be a programmer, but someone has to install it: a web person, or Claude following the setup guide.
+
+Not a Chabad house? Please call it **Mail** and leave out the Chabad name.
+
+## What it does
+
+- **One inbox** for all your Gmail addresses, like rabbi@ and info@.
+- **Personal emails to many people.** "Send separately" gives up to 300 people their own copy with their own name.
+- **See who opened and clicked.** Automatic opens by security scanners are marked separately.
+- **Contacts built in**, with birthdays, Hebrew names, groups and notes. Import a spreadsheet, or your WordPress users, GiveWP donors or WooCommerce customers. CiviCRM works too, but you don't need it.
+- **Click a name** to see your emails with that person and how engaged they are.
+- **Send later, but not on Shabbat.** Scheduled times from Friday 3 PM to Saturday midnight are refused.
+- **Also:** drafts, templates, signatures, snooze, reminders, unsubscribe links and reports.
+- **Phone app** with notifications.
+- **ChatGPT (optional):** ask it to write and send an email.
+
+## Claude adapts it to what you use
+
+Already have a donor database, a spreadsheet or another email service? You don't have to switch. Claude can change Chabad Mail to work with it. Tell Claude:
+
+> Install Chabad Mail on my site using SETUP.md and adapt it to what we use: [your CRM or spreadsheet] and [your email].
+
+It depends on what the other system allows, so ask Claude to check yours first and to test with made-up people. Keep a note of your changes, because an update can overwrite them.
+
+## Pictures
+
+| | |
+|---|---|
+| ![Writing to many people, each by name](docs/compose.jpg) | ![Everything about one person](docs/person.jpg) |
+| Send separately: everyone gets their own copy | Click a name to see the whole person |
+| ![Opens and clicks](docs/activity.jpg) | ![Contacts](docs/contacts.jpg) |
+| Every open and click | Your own contacts |
+
+<img src="docs/phone-inbox.jpg" width="260" alt="Inbox on a phone">
+
+*The people in these pictures are made up. Gifts and family in the person picture come from CiviCRM.*
+
+## What you need
+
+- **With WordPress:** WordPress 6 or newer, PHP 8 or newer, and https.
+- **Without WordPress:** PHP 8 or newer, an empty MySQL database, and its own address, like mail.yoursite.org.
+- **For the inbox:** Gmail or Google Workspace. Without it you can still send and track, but there is no inbox.
 
 ## Install
 
-Read **[SETUP.md](SETUP.md)**. If you use Claude, tell it: *“Install Chabad Mail on my site using SETUP.md.”*
+1. Download `chabad-mail-plugin.zip` from the [latest release](https://github.com/chabadbuffalo/chabad-mail/releases/latest).
+2. Back up your website.
+3. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the file and activate it.
+4. Open **Settings → Chabad Mail** and follow the checklist.
 
-No CRM is needed. Already use one, or an email service it doesn't know? Tell Claude: *“Install Chabad Mail and adapt it to our CRM and our email.”* SETUP.md shows it where.
+Not using WordPress? Download `chabad-mail-standalone.zip` and see [SETUP.md](SETUP.md#without-wordpress).
 
-- **WordPress:** download `chabad-mail-plugin.zip`, then WordPress → Plugins → Add New → Upload Plugin → activate → Settings → Chabad Mail.
-- **Without WordPress:** download `chabad-mail-standalone.zip`, unzip it into an empty folder that a subdomain points to (like `mail.yoursite.org`), make an empty MySQL database, and open the address. The installer asks for the rest.
+## Setup
 
-## What’s in this package
+1. **Connect Gmail** (optional). This takes about 10 minutes on Google's website.
+2. **Choose how other mail goes out:** your website's own email, SMTP2GO, Amazon SES or another mail server.
+3. **Add your contacts.**
+4. **Send yourself a test.**
 
-| Path | What it is |
-|---|---|
-| `cb-mail/` | Chabad Mail itself. As a WordPress plugin: copy to `wp-content/plugins/cb-mail`. |
-| `standalone/` | The parts that let `cb-mail/` run without WordPress: installer, sign-in, settings pages, background jobs. The release zip puts `cb-mail/` inside it. |
-| `SETUP.md` | Step-by-step setup, written for Claude or a web person. |
-| `extras/civicrm-smtp2go-login-fix.php` | Optional mu-plugin (WordPress + CiviCRM): fixes CiviCRM’s occasional SMTP2GO login failure. |
-| `extras/chabad-mail-lean.php` | Optional mu-plugin (WordPress): makes Chabad Mail faster by loading fewer plugins on its own requests (edit its list first). |
-| `cb-mail/lib/MaxMind/` | Reader for the location databases (Apache 2.0). City and provider data: [DB-IP](https://db-ip.com) Lite (CC BY 4.0), downloaded by Chabad Mail. |
-| `standalone/sa/PHPMailer/` | PHPMailer 7 (LGPL 2.1), for sending email without WordPress. |
+Then open **yoursite.org/mail**. Every step is explained in [SETUP.md](SETUP.md).
 
-Made by [ChabadBuffalo.com](https://www.chabadbuffalo.com/chabad-mail/).
+## Privacy and where data is stored
+
+- Contacts, tracking and settings are in your own website's database. Attachments are in a private folder on your server. Your inbox stays in Gmail.
+- Gmail access and mail passwords are stored encrypted.
+- Emails pass through the mail service you use, such as Gmail, like any email does. If you turn on ChatGPT, whatever you ask it to look up or send goes to ChatGPT.
+- Phone notifications are encrypted for your phone.
+- Opens and clicks are recorded for each person. Say so in your privacy policy.
+
+## Updating
+
+It doesn't update itself. Back up, replace the `cb-mail` plugin folder with the new one, then deactivate and activate the plugin once. Your contacts and settings are kept. Without WordPress, replace everything except `config.php` and `data/`.
+
+## Help
+
+Email [apps@chabadbuffalo.com](mailto:apps@chabadbuffalo.com). Please don't send passwords or people's private details.
+
+## License
+
+GPL v2 or later. See [LICENSE](LICENSE). You may use it, change it and pass it on; versions you pass on must stay open too.
+
+Includes PHPMailer (LGPL 2.1) and the MaxMind reader (Apache 2.0). Location data by [DB-IP](https://db-ip.com) (CC BY 4.0).
+
+Made by [ChabadBuffalo.com](https://www.chabadbuffalo.com/).

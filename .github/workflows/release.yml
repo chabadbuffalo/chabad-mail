@@ -24,16 +24,17 @@ jobs:
 
       - name: Build zips
         run: |
+          cp LICENSE cb-mail/LICENSE
           # Plugin zip: upload in WordPress → Plugins → Add New → Upload Plugin
           zip -qr chabad-mail-plugin.zip cb-mail
           # Without WordPress: unzip into the document root of its own address, open it, the installer does the rest
           mkdir -p build/chabad-mail
           cp -r standalone/. build/chabad-mail/
           cp -r cb-mail build/chabad-mail/cb-mail
-          cp README.md SETUP.md build/chabad-mail/
+          cp README.md SETUP.md LICENSE build/chabad-mail/
           (cd build && zip -qr ../chabad-mail-standalone.zip chabad-mail)
           # Full package: plugin + standalone + setup guide + extras
-          zip -qr chabad-mail-full-package.zip cb-mail standalone extras README.md SETUP.md
+          zip -qr chabad-mail-full-package.zip cb-mail standalone extras README.md SETUP.md LICENSE
 
       - name: Create release
         env:

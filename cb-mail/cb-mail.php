@@ -5,6 +5,7 @@
  * Version: 2.4.2
  * Author: ChabadBuffalo.com
  * Requires PHP: 8.0
+ * License: GPLv2 or later
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
