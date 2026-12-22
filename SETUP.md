@@ -1,13 +1,13 @@
 # Setting up Chabad Mail
 
-This guide is written for **Claude** (or a web person) to follow on the Chabad house's own server. The shliach only needs to do the Google steps in a browser (step 4, and only if the email is on Gmail) and say yes when asked. Everything else Claude can do.
+This guide is written for **Claude** (or a web person) to follow on the Chabad institution's own server. The shliach only needs to do the Google steps in a browser (step 4, and only if the email is on Gmail) and say yes when asked. Everything else Claude can do.
 
 Chabad Mail runs two ways. Pick one:
 
-- **On a WordPress site** (steps 1–10 below): a plugin at `yoursite.org/mail`. CiviCRM is optional.
+- **On a WordPress site** (steps 1–10 below): a plugin. It starts at `yoursite.org/mail`; we recommend moving it to its own address, `mail.yoursite.org` ([step 10](#10-optional-extras)). CiviCRM is optional.
 - **Without WordPress** ([jump there](#without-wordpress)): on its own address like `mail.yoursite.org`, with PHP and one MySQL database.
 
-Nothing else is required: Chabad Mail brings its own contacts and sends through whatever email you have. If the Chabad house already uses a CRM or an email service Chabad Mail doesn't know, see [Adapting it to your CRM or email](#adapting-it-to-your-crm-or-email).
+Nothing else is required: Chabad Mail brings its own contacts and sends through whatever email you have. If the Chabad institution already uses a CRM or an email service Chabad Mail doesn't know, see [Adapting it to your CRM or email](#adapting-it-to-your-crm-or-email).
 
 > **Claude:** work through the steps in order. Before each step that changes the live site, say in one line what you are about to do. Take a backup first (step 1). Never put passwords or keys in files, chat messages or memory; they go only into Settings → Chabad Mail. Report what passed and what didn't at the end.
 
@@ -62,7 +62,7 @@ On Plesk or cPanel, add the same command as a scheduled task.
 
 ## 4. Make the Google sign-in key (only for Gmail; about 10 minutes, in a browser)
 
-This lets Chabad Mail open the Gmail inboxes. Do it **signed in as a Google Workspace admin of the Chabad house's domain**.
+This lets Chabad Mail open the Gmail inboxes. Do it **signed in as a Google Workspace admin of the Chabad institution's domain**.
 
 1. Go to **console.cloud.google.com** → top bar → **New project** → name it `Chabad Mail` → Create.
 2. **APIs & Services → Library** → search **Gmail API** → **Enable**.
@@ -135,7 +135,7 @@ Chabad Mail already sends `no-store` headers, so most caches respect it. If the 
 - **Speed:** `extras/chabad-mail-lean.php` makes WordPress load only the plugins Chabad Mail needs for its own requests. Copy it into `wp-content/mu-plugins/` and **edit the `$keep` list** to the plugins this site really uses (Chabad Mail, CiviCRM, the site's mail plugin, its security plugin). Leave it out if unsure.
 - **Hebrew birthdays and yahrzeits** in *This week* (CiviCRM only) appear when CiviCRM has the custom fields `Hebrew_Birth_Dates.Next_Hebrew_Birthday` / `Yahrzeit_Dates.Next_Hebrew_Yahrzeit` (as made by the common Jewish CiviCRM extensions). Without them, birthdays from the normal birth date still work.
 - **Website forms fill themselves in:** when someone clicks a link in a Chabad Mail email to this site, Gravity Forms fields (name, email, phone, address) fill in automatically. Nothing to set up.
-- **Own address for the app** (like `mail.yoursite.org` instead of `yoursite.org/mail`):
+- **Own address for the app (recommended):** `mail.yoursite.org` instead of `yoursite.org/mail`. Best done before anyone installs the phone app.
   1. In the hosting panel, add the subdomain with its **document root set to the same folder as the WordPress site** (Plesk: Websites & Domains → Add Subdomain; cPanel: Domains → Create A New Domain). Settings → Chabad Mail shows the folder.
      If the host insists on a separate folder for the subdomain, put two files in that folder instead:
      `index.php` → `<?php define( 'WP_USE_THEMES', true ); require '/full/path/to/wordpress/wp-blog-header.php';`
@@ -169,7 +169,7 @@ The same Chabad Mail, on its own. It answers at its own address (like `mail.your
 1. **Make the address.** In the hosting panel add a subdomain, e.g. `mail.yoursite.org`, with its own empty document root folder (Plesk: Websites & Domains → Add Subdomain; cPanel: Domains → Create A New Domain). Turn on HTTPS (Let's Encrypt). If DNS is at Cloudflare or the registrar, add a record for `mail` like the website's.
 2. **Make the database.** Plesk: Databases → Add Database; cPanel: MySQL Databases. Note the database name, user and password.
 3. **Put the files there.** Unzip `chabad-mail-standalone.zip` and upload what is inside its `chabad-mail/` folder into the subdomain's document root (so `index.php`, `.htaccess`, `cron.php`, `sa/` and `cb-mail/` are directly in it). From a shell: `unzip chabad-mail-standalone.zip && cp -r chabad-mail/. /path/to/docroot/`.
-4. **Open the address** (`https://mail.yoursite.org`). The installer checks the server, then asks for the Chabad house's name, time zone, your name, email and password, and the database. It writes `config.php` (keep it private; it has the database password and the secret key) and opens **Settings**.
+4. **Open the address** (`https://mail.yoursite.org`). The installer checks the server, then asks for the Chabad institution's name, time zone, your name, email and password, and the database. It writes `config.php` (keep it private; it has the database password and the secret key) and opens **Settings**.
 5. **Settings** is the same page as in WordPress (steps 4–10 above apply, with `yoursite.org/mail` meaning `mail.yoursite.org/mail`). Pick **Outgoing mail** first: *This server's own mail* works for a test, but SMTP2GO, Amazon SES or your email provider's server reach inboxes much more reliably. Then **Send me a test email**.
 6. **Who can sign in** (top bar): add each person with their email and a password. Everyone signs in at `mail.yoursite.org/mail` with their email; *Forgot your password?* sends a reset link. A shared team login is also in Settings.
 7. **Background timer.** Scheduled emails, snooze, reminders and Gmail checks run by themselves after visits. For exact timing, add a server cron job (Plesk: Scheduled Tasks; cPanel: Cron Jobs):
@@ -194,4 +194,4 @@ Deactivate and delete the plugin in wp-admin. Its tables (`*_cbm_*`), options (`
 
 ## Privacy
 
-Contacts, tracking and settings are kept on the Chabad house's own server. Emails pass through the mail service you use (Gmail, SMTP2GO, Amazon SES or another), like any email does, and that service sees them. Gmail keys are encrypted. The location of an open or click is looked up on the server itself, from downloaded databases; readers' IP addresses are not sent out for the lookup. Phone notifications pass through the browser's push service encrypted for that phone; if one arrives empty, the phone asks the site for the text. Opens and clicks are recorded per person for the Chabad house's own use. If you connect ChatGPT, what you ask it to look up or send (names, addresses, the email itself, open and click results) goes to ChatGPT; nothing is shared until you connect it.
+Contacts, tracking and settings are kept on the Chabad institution's own server. Emails pass through the mail service you use (Gmail, SMTP2GO, Amazon SES or another), like any email does, and that service sees them. Gmail keys are encrypted. The location of an open or click is looked up on the server itself, from downloaded databases; readers' IP addresses are not sent out for the lookup. Phone notifications pass through the browser's push service encrypted for that phone; if one arrives empty, the phone asks the site for the text. Opens and clicks are recorded per person for the Chabad institution's own use. If you connect ChatGPT, what you ask it to look up or send (names, addresses, the email itself, open and click results) goes to ChatGPT; nothing is shared until you connect it.

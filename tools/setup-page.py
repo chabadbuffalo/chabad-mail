@@ -14,7 +14,7 @@ def inline(t):
         codes.append('<code>' + html.escape(m.group(1), quote=False) + '</code>'); return '\x00%d\x00' % (len(codes) - 1)
     t = re.sub(r'`([^`]+)`', keep, t)
     t = html.escape(t, quote=False)
-    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: '<a href="%s">%s</a>' % (m.group(2).replace('SETUP.md', '../download/SETUP.md') if m.group(2).endswith('.md') else m.group(2), m.group(1)), t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: '<a href="%s">%s</a>' % (m.group(2).replace('SETUP.md', 'https://github.com/chabadbuffalo/chabad-mail/blob/main/SETUP.md') if m.group(2).endswith('.md') else m.group(2), m.group(1)), t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
     return re.sub(r'\x00(\d+)\x00', lambda m: codes[int(m.group(1))], t)

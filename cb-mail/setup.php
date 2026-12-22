@@ -215,7 +215,7 @@ function cbm_setup_apphost_section() {
 	if ( 'hostfail' === $msg ) delete_transient( 'cbm_hostfail_' . get_current_user_id() );
 	?>
 	<?php if ( ! defined( 'CBM_STANDALONE' ) ) : // standalone: the whole install is Chabad Mail's own address already ?>
-	<h2 id="own-address">Own address for the app (optional)</h2>
+	<h2 id="own-address">Own address for the app (recommended)</h2>
 	<?php if ( isset( $notes[ $msg ] ) ) echo '<div class="notice notice-' . $notes[ $msg ][0] . ' inline"><p>' . esc_html( $notes[ $msg ][1] ) . '</p></div>'; ?>
 	<p>Chabad Mail can have its own address, like <strong>mail.<?php echo esc_html( $home ); ?></strong>, instead of <?php echo esc_html( $old ); ?>. The phone app, notifications and the tracking links of new emails then use it. Links in emails you already sent keep working.</p>
 	<?php if ( $live ) : ?>

@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Chabad Mail
  * Description: A Gmail-style email client for your Chabad house at yoursite/mail (or its own address, like mail.yourdomain.org): all your Gmail inboxes in one place, personal sends to up to 300 people, open and click tracking with the reader's location, a full history of every person from CiviCRM or Chabad Mail's own Contacts, and a phone app. Works with or without CiviCRM. Settings → Chabad Mail to set it up.
- * Version: 2.4.2
+ * Version: 2.4.3
  * Author: ChabadBuffalo.com
  * Requires PHP: 8.0
  * License: GPLv2 or later
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'CBM_VER', '2.4.2' );
+define( 'CBM_VER', '2.4.3' );
 define( 'CBM_NEW_DAYS', 3 ); // a new open/click stops counting as new after this many days
 // attachments and keys: outside the web root when the host allows it, else a locked folder in wp-content
 define( 'CBM_FILES', ( is_writable( dirname( ABSPATH ) ) || is_dir( dirname( ABSPATH ) . '/cb-mail-files' ) ) ? dirname( ABSPATH ) . '/cb-mail-files' : WP_CONTENT_DIR . '/cb-mail-files' );

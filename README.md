@@ -1,6 +1,6 @@
 # Chabad Mail
 
-An email program made for running a Chabad house. Write to your community one person at a time, see who read it, and keep everyone's details in one place. It runs on your own website.
+An email program made for Chabad institutions. Write to your community one person at a time, see who read it, and keep everyone's details in one place. It runs on your own website.
 
 **[Download](https://github.com/chabadbuffalo/chabad-mail/releases/latest)** · **[See more pictures](https://www.chabadbuffalo.com/apps/mail/)** · **[Setup guide](SETUP.md)**
 
@@ -8,9 +8,7 @@ An email program made for running a Chabad house. Write to your community one pe
 
 ## Who it's for
 
-Chabad houses. You don't need to be a programmer, but someone has to install it: a web person, or Claude following the setup guide.
-
-Not a Chabad house? Please call it **Mail** and leave out the Chabad name.
+Chabad institutions. You don't need to be a programmer, but someone has to install it: a web person, or Claude following the setup guide.
 
 ## What it does
 
@@ -66,8 +64,9 @@ Not using WordPress? Download `chabad-mail-standalone.zip` and see [SETUP.md](SE
 2. **Choose how other mail goes out:** your website's own email, SMTP2GO, Amazon SES or another mail server.
 3. **Add your contacts.**
 4. **Send yourself a test.**
+5. **Give it its own address (recommended):** **mail.yoursite.org** instead of yoursite.org/mail. Add the subdomain at your web host, then type it in **Settings → Chabad Mail → Own address**. The version without WordPress always has its own address.
 
-Then open **yoursite.org/mail**. Every step is explained in [SETUP.md](SETUP.md).
+Then open Chabad Mail at that address. Every step is explained in [SETUP.md](SETUP.md).
 
 ## Privacy and where data is stored
 
