@@ -74,7 +74,7 @@ function cbm_pwa_sw() {
 	header( 'Service-Worker-Allowed: ' . $home );
 	$v = CBM_PWA_VER;
 	$icon  = cbm_pwa_icon( 'icon-192-v3.png' );
-	$badge = cbm_pwa_icon( 'badge-96-v3.png' );
+	$badge = cbm_pwa_icon( 'badge-96-v4.png' );
 	echo <<<JS
 // Chabad Mail service worker v{$v}. Mail is never stored here: every page and every request goes to the server.
 // Only a small "You're offline" page is kept, for when the phone has no internet.
